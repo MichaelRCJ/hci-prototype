@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo HCI - Dashboard Moderno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animaciones Avanzadas */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-slide-left {
+            animation: slideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-scale-in {
+            animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        .animate-morph {
+            animation: morph 8s ease-in-out infinite;
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        .animate-shimmer {
+            animation: shimmer 2s linear infinite;
+        }
+        .animate-bounce-soft {
+            animation: bounceSoft 2s ease-in-out infinite;
+        }
+        .animate-rotate-slow {
+            animation: rotateSlow 20s linear infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideLeft {
+            from { 
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(102, 126, 234, 0.4); }
+            to { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8), 0 0 60px rgba(118, 75, 162, 0.4); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bubbleFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Efectos de Glassmorphism Mejorados */
+        .glass-effect {
+            background: rgba(237, 242, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(147, 197, 253, 0.4);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        }
+        
+        .glass-card {
+            background: rgba(237, 242, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+        }
+        
+        /* Gradientes Avanzados - Psicología del Color */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        .gradient-bg-alt {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .gradient-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .gradient-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .gradient-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        /* Colores Pastel */
+        .pastel-blue {
+            background-color: #AEC6CF;
+        }
+        
+        .pastel-pink {
+            background-color: #FFB7B2;
+        }
+        
+        .pastel-green {
+            background-color: #B5EAD7;
+        }
+        
+        .pastel-purple {
+            background-color: #E0BBE4;
+        }
+        
+        .pastel-yellow {
+            background-color: #FFFFD1;
+        }
+        
+        .pastel-orange {
+            background-color: #FFDAC1;
+        }
+        
+        .bg-pastel-blue {
+            background-color: #E8F4F8;
+        }
+        
+        .bg-pastel-pink {
+            background-color: #FFE5E5;
+        }
+        
+        .bg-pastel-green {
+            background-color: #E8F5E9;
+        }
+        
+        .bg-pastel-purple {
+            background-color: #F3E5F5;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Formas Orgánicas y Patrones */
+        .organic-shape {
+            position: absolute;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        .circle-pattern {
+            background: radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.2) 0%, transparent 40%);
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(147, 197, 253, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(147, 197, 253, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Efectos de Hover Avanzados */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hover-glow {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6), 0 0 60px rgba(118, 75, 162, 0.3);
+        }
+        
+        .hover-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .hover-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.4), transparent);
+            transition: left 0.6s;
+        }
+        .hover-shimmer:hover::after {
+            left: 100%;
+        }
+        
+        /* Sombras y Profundidad */
+        .shadow-soft {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .shadow-medium {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+        
+        .shadow-strong {
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+        
+        .shadow-colored {
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Texto Gradiente */
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-alt {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Botones con Efectos */
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.4), transparent);
+            transition: left 0.6s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Decoraciones */
+        .decoration-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .decoration-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.5), transparent);
+        }
+        .gradient-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-purple-100 min-h-screen">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Componente de Toast para notificaciones
+        const Toast = ({ message, type, onClose }) => {
+            useEffect(() => {
+                const timer = setTimeout(onClose, 4000);
+                return () => clearTimeout(timer);
+            }, [onClose]);
+
+            const getToastConfig = (type) => {
+                switch(type) {
+                    case 'success':
+                        return {
+                            gradient: 'gradient-success',
+                            emoji: '🎉',
+                            animation: 'animate-bounce-soft',
+                            icon: '✓'
+                        };
+                    case 'error':
+                        return {
+                            gradient: 'gradient-warning',
+                            emoji: '😅',
+                            animation: 'animate-pulse-slow',
+                            icon: '✕'
+                        };
+                    default:
+                        return {
+                            gradient: 'gradient-info',
+                            emoji: '💡',
+                            animation: 'animate-float',
+                            icon: 'ℹ'
+                        };
+                }
+            };
+
+            const config = getToastConfig(type);
+            
+            return (
+                <div className={`fixed top-6 right-6 ${config.gradient} text-white px-8 py-5 rounded-2xl shadow-strong animate-slide-up z-50 flex items-center gap-4 hover-lift animate-glow`}>
+                    <div className={`text-4xl ${config.animation}`}>{config.emoji}</div>
+                    <div className="flex-1">
+                        <p className="font-semibold text-lg">{message}</p>
+                    </div>
+                    <button 
+                        onClick={onClose}
+                        className="text-white opacity-70 hover:opacity-100 transition-opacity text-2xl hover:scale-110 transform"
+                        aria-label="Cerrar notificación"
+                    >
+                        ×
+                    </button>
+                </div>
+            );
+        };
+
+        // Componente de Modal
+        const Modal = ({ isOpen, onClose, title, children }) => {
+            if (!isOpen) return null;
+            
+            return (
+                <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
+                    <div className="glass-card rounded-3xl shadow-strong p-8 max-w-lg w-full mx-4 animate-scale-in animate-glow">
+                        <div className="flex justify-between items-center mb-6">
+                            <div className="flex items-center gap-3">
+                                <div className="text-4xl animate-bounce-soft">✨</div>
+                                <h3 className="text-2xl font-bold text-gradient">{title}</h3>
+                            </div>
+                            <button 
+                                onClick={onClose}
+                                className="text-gray-500 hover:text-purple-600 text-3xl font-bold transition-all hover:scale-110 hover:rotate-90 transform"
+                                aria-label="Cerrar modal"
+                            >
+                                ×
+                            </button>
+                        </div>
+                        {children}
+                    </div>
+                </div>
+            );
+        };
+
+        // Componente de Loader
+        const Loader = () => (
+            <div className="flex items-center justify-center p-4 gap-3">
+                <div className="animate-spin rounded-full h-10 w-10 border-4 border-purple-200 border-t-purple-600"></div>
+                <div className="animate-bounce-soft text-2xl">⏳</div>
+                <div className="animate-spin rounded-full h-10 w-10 border-4 border-pink-200 border-t-pink-600" style={{animationDirection: 'reverse'}}></div>
+            </div>
+        );
+
+        // Pantalla de Inicio
+        const HomeScreen = ({ onNavigate }) => {
+            return (
+                <div className="min-h-screen gradient-bg flex items-center justify-center p-4 relative overflow-hidden">
+                    {/* Decoraciones de fondo */}
+                    <div className="decoration-blob w-96 h-96 bg-purple-500 top-0 left-0 animate-float"></div>
+                    <div className="decoration-blob w-80 h-80 bg-pink-500 bottom-0 right-0 animate-float-delayed"></div>
+                    <div className="decoration-blob w-64 h-64 bg-blue-500 top-1/2 left-1/2 animate-morph opacity-40"></div>
+                    <div className="circle-pattern absolute inset-0"></div>
+                    <div className="grid-pattern absolute inset-0"></div>
+                    
+                    <div className="max-w-5xl w-full relative z-10 animate-slide-up">
+                        <div className="text-center mb-16">
+                            <div className="animate-bounce-soft mb-6">
+                                <div className="text-7xl md:text-8xl mb-4 animate-glow inline-block rounded-full p-4">
+                                    🚀
+                                </div>
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-bold text-gray-800 mb-6 animate-slide-up" style={{animationDelay: '0.2s'}}>
+                                Bienvenido al <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Futuro</span>
+                            </h1>
+                            <p className="text-xl md:text-2xl text-gray-700 opacity-90 animate-slide-up" style={{animationDelay: '0.4s'}}>
+                                Prototipo Interactivo de HCI con Diseño Emocional
+                            </p>
+                        </div>
+                        
+                        <div className="grid md:grid-cols-3 gap-8 mb-12">
+                            <div className="glass-effect rounded-3xl p-8 text-center hover-lift cursor-pointer animate-slide-up hover-glow" style={{animationDelay: '0.6s'}}>
+                                <div className="text-6xl mb-4 animate-float">🎯</div>
+                                <h3 className="text-gray-800 font-bold text-xl mb-3">Intuitivo</h3>
+                                <p className="text-gray-700 opacity-80">Navegación fluida y natural basada en principios cognitivos</p>
+                            </div>
+                            <div className="glass-effect rounded-3xl p-8 text-center hover-lift cursor-pointer animate-slide-up hover-glow" style={{animationDelay: '0.8s'}}>
+                                <div className="text-6xl mb-4 animate-float-delayed">♿</div>
+                                <h3 className="text-gray-800 font-bold text-xl mb-3">Accesible</h3>
+                                <p className="text-gray-700 opacity-80">Diseño inclusivo para todos los usuarios y capacidades</p>
+                            </div>
+                            <div className="glass-effect rounded-3xl p-8 text-center hover-lift cursor-pointer animate-slide-up hover-glow" style={{animationDelay: '1.0s'}}>
+                                <div className="text-6xl mb-4 animate-float">🎨</div>
+                                <h3 className="text-gray-800 font-bold text-xl mb-3">Emocional</h3>
+                                <p className="text-gray-700 opacity-80">Diseño que conecta a nivel emocional con el usuario</p>
+                            </div>
+                        </div>
+                        
+                        <div className="text-center animate-slide-up" style={{animationDelay: '1.2s'}}>
+                            <button 
+                                onClick={() => onNavigate('dashboard')}
+                                className="btn-primary text-white px-12 py-5 rounded-full font-bold text-xl shadow-strong animate-glow"
+                                aria-label="Ir al Dashboard"
+                            >
+                                <span className="relative z-10">Comenzar Experiencia →</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Pantalla de Dashboard
+        const DashboardScreen = ({ onNavigate, showToast, tasks, setTasks }) => {
+            const [stats, setStats] = useState({
+                users: 1250,
+                projects: 45,
+                tasks: 320
+            });
+            
+            const [currentMonth, setCurrentMonth] = useState(new Date());
+            const [showAddTask, setShowAddTask] = useState(false);
+            const [newTaskTitle, setNewTaskTitle] = useState('');
+            const [newTaskDate, setNewTaskDate] = useState('');
+
+            // Efecto de burbujas al mover el cursor
+            useEffect(() => {
+                const container = document.getElementById('dashboard-container');
+                const bubblesContainer = document.getElementById('cursor-bubbles');
+                
+                if (!container || !bubblesContainer) return;
+
+                const createBubble = (x, y) => {
+                    const bubble = document.createElement('div');
+                    const size = Math.random() * 20 + 10;
+                    const colors = ['#FFB7B2', '#B5EAD7', '#E0BBE4', '#FFFFD1', '#FFDAC1'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    bubble.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        background: ${color};
+                        border-radius: 50%;
+                        left: ${x}px;
+                        top: ${y}px;
+                        pointer-events: none;
+                        opacity: 0.6;
+                        animation: bubbleFloat 2s ease-out forwards;
+                        z-index: 0;
+                    `;
+                    
+                    bubblesContainer.appendChild(bubble);
+                    
+                    setTimeout(() => {
+                        bubble.remove();
+                    }, 2000);
+                };
+
+                const handleMouseMove = (e) => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    if (Math.random() > 0.7) {
+                        createBubble(x, y);
+                    }
+                };
+
+                container.addEventListener('mousemove', handleMouseMove);
+                
+                return () => {
+                    container.removeEventListener('mousemove', handleMouseMove);
+                };
+            }, []);
+            
+            // Función para añadir tarea desde formulario
+            const addTaskFromForm = (formData) => {
+                const newTask = {
+                    id: tasks.length + 1,
+                    title: formData.message || 'Tarea del formulario',
+                    date: new Date(),
+                    completed: false
+                };
+                setTasks([...tasks, newTask]);
+                showToast('Tarea añadida al calendario 📅', 'success');
+            };
+            
+            // Función para añadir tarea manualmente
+            const addTask = () => {
+                if (newTaskTitle && newTaskDate) {
+                    const newTask = {
+                        id: tasks.length + 1,
+                        title: newTaskTitle,
+                        date: new Date(newTaskDate),
+                        completed: false
+                    };
+                    setTasks([...tasks, newTask]);
+                    setNewTaskTitle('');
+                    setNewTaskDate('');
+                    setShowAddTask(false);
+                    showToast('Tarea añadida al calendario 📅', 'success');
+                }
+            };
+            
+            // Función para marcar tarea como completada
+            const toggleTask = (id) => {
+                setTasks(tasks.map(task => 
+                    task.id === id ? { ...task, completed: !task.completed } : task
+                ));
+                showToast('Estado de tarea actualizado', 'info');
+            };
+            
+            // Función para eliminar tarea
+            const deleteTask = (id) => {
+                setTasks(tasks.filter(task => task.id !== id));
+                showToast('Tarea eliminada', 'info');
+            };
+            
+            // Función para navegar entre meses
+            const navigateMonth = (direction) => {
+                setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + direction, 1));
+            };
+            
+            // Función para obtener días del mes
+            const getDaysInMonth = (date) => {
+                const year = date.getFullYear();
+                const month = date.getMonth();
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const daysInMonth = lastDay.getDate();
+                const startingDay = firstDay.getDay();
+                
+                const days = [];
+                for (let i = 0; i < startingDay; i++) {
+                    days.push(null);
+                }
+                for (let i = 1; i <= daysInMonth; i++) {
+                    days.push(new Date(year, month, i));
+                }
+                return days;
+            };
+            
+            // Función para obtener tareas de un día específico
+            const getTasksForDay = (day) => {
+                if (!day) return [];
+                return tasks.filter(task => 
+                    task.date.toDateString() === day.toDateString()
+                );
+            };
+            
+            const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                              'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-pink-50 to-green-50 relative overflow-hidden" id="dashboard-container">
+                    {/* Decoraciones de fondo */}
+                    <div className="decoration-blob w-64 h-64 bg-pink-400 top-20 right-20 opacity-20 animate-float"></div>
+                    <div className="decoration-blob w-48 h-48 bg-green-400 bottom-40 left-20 opacity-20 animate-float-delayed"></div>
+                    
+                    {/* Burbujas del cursor */}
+                    <div id="cursor-bubbles" className="pointer-events-none fixed inset-0 z-0"></div>
+                    
+                    {/* Navbar mejorado */}
+                    <nav className="glass-card shadow-soft sticky top-0 z-40">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between h-16">
+                                <div className="flex items-center">
+                                    <button 
+                                        onClick={() => onNavigate('home')}
+                                        className="text-gradient font-bold text-xl hover:scale-105 transition-transform"
+                                        aria-label="Ir a inicio"
+                                    >
+                                        HCI Prototype
+                                    </button>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <button 
+                                        onClick={() => {
+                                            onNavigate('forms');
+                                            showToast('Navegando a Formularios 📝', 'info');
+                                        }}
+                                        className="px-5 py-2.5 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all font-medium hover-lift flex items-center gap-2 group"
+                                        aria-label="Ir a formularios"
+                                    >
+                                        <span className="group-hover:animate-bounce-soft">📝</span>
+                                        Formularios
+                                    </button>
+                                    <button 
+                                        onClick={() => {
+                                            onNavigate('messages');
+                                            showToast('Navegando a Mensajes 💬', 'info');
+                                        }}
+                                        className="btn-primary text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 group"
+                                        aria-label="Ir a mensajes"
+                                    >
+                                        <span className="group-hover:animate-bounce-soft">💬</span>
+                                        Mensajes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+                        <div className="mb-10 animate-slide-up">
+                            <h1 className="text-4xl font-bold text-gradient mb-3">Dashboard</h1>
+                            <p className="text-gray-600 text-lg">Bienvenido a tu panel de control inteligente</p>
+                        </div>
+
+                        {/* Stats Cards mejoradas */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                            <div 
+                                onClick={() => showToast('👥 Usuarios: 1,250 activos', 'info')}
+                                className="glass-card rounded-3xl p-8 hover-lift animate-slide-up shadow-colored cursor-pointer group"
+                                style={{animationDelay: '0.1s'}}
+                            >
+                                <div className="flex items-center justify-between mb-6">
+                                    <div className="text-5xl animate-float group-hover:scale-125 transition-transform">👥</div>
+                                    <span className="gradient-success text-gray-800 px-4 py-1.5 rounded-full text-sm font-bold shadow-soft group-hover:animate-bounce-soft">+12%</span>
+                                </div>
+                                <h3 className="text-gray-600 text-sm font-semibold mb-2 uppercase tracking-wide">Usuarios Activos</h3>
+                                <p className="text-4xl font-bold text-gradient group-hover:scale-105 transition-transform">{stats.users.toLocaleString()}</p>
+                                <div className="mt-4 h-2 bg-blue-100 rounded-full overflow-hidden">
+                                    <div className="h-full gradient-success rounded-full animate-pulse-slow" style={{width: '75%'}}></div>
+                                </div>
+                            </div>
+                            <div 
+                                onClick={() => showToast('📊 Proyectos: 45 en desarrollo', 'info')}
+                                className="glass-card rounded-3xl p-8 hover-lift animate-slide-up shadow-colored cursor-pointer group"
+                                style={{animationDelay: '0.2s'}}
+                            >
+                                <div className="flex items-center justify-between mb-6">
+                                    <div className="text-5xl animate-float-delayed group-hover:scale-125 transition-transform">📊</div>
+                                    <span className="gradient-info text-gray-800 px-4 py-1.5 rounded-full text-sm font-bold shadow-soft group-hover:animate-bounce-soft">+8%</span>
+                                </div>
+                                <h3 className="text-gray-600 text-sm font-semibold mb-2 uppercase tracking-wide">Proyectos</h3>
+                                <p className="text-4xl font-bold text-gradient-alt group-hover:scale-105 transition-transform">{stats.projects}</p>
+                                <div className="mt-4 h-2 bg-blue-100 rounded-full overflow-hidden">
+                                    <div className="h-full gradient-info rounded-full animate-pulse-slow" style={{width: '60%'}}></div>
+                                </div>
+                            </div>
+                            <div 
+                                onClick={() => showToast('✅ Tareas: 320 completadas', 'success')}
+                                className="glass-card rounded-3xl p-8 hover-lift animate-slide-up shadow-colored cursor-pointer group"
+                                style={{animationDelay: '0.3s'}}
+                            >
+                                <div className="flex items-center justify-between mb-6">
+                                    <div className="text-5xl animate-float group-hover:scale-125 transition-transform">✅</div>
+                                    <span className="gradient-card text-gray-800 px-4 py-1.5 rounded-full text-sm font-bold shadow-soft group-hover:animate-bounce-soft">+25%</span>
+                                </div>
+                                <h3 className="text-gray-600 text-sm font-semibold mb-2 uppercase tracking-wide">Tareas Completadas</h3>
+                                <p className="text-4xl font-bold text-gradient group-hover:scale-105 transition-transform">{stats.tasks}</p>
+                                <div className="mt-4 h-2 bg-blue-100 rounded-full overflow-hidden">
+                                    <div className="h-full gradient-card rounded-full animate-pulse-slow" style={{width: '85%'}}></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Calendario de Tareas */}
+                        <div className="glass-card rounded-3xl p-8 animate-slide-up shadow-medium" style={{animationDelay: '0.4s'}}>
+                            <div className="flex justify-between items-center mb-6">
+                                <h2 className="text-2xl font-bold text-gradient">Calendario de Tareas 📅</h2>
+                                <button 
+                                    onClick={() => setShowAddTask(!showAddTask)}
+                                    className="btn-primary text-white px-6 py-3 rounded-xl font-semibold hover-lift flex items-center gap-2"
+                                    aria-label="Añadir tarea"
+                                >
+                                    <span className="animate-bounce-soft">➕</span>
+                                    Añadir Tarea
+                                </button>
+                            </div>
+                            
+                            {/* Formulario para añadir tarea */}
+                            {showAddTask && (
+                                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-6 mb-6 animate-slide-up">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <input
+                                            type="text"
+                                            placeholder="Título de la tarea"
+                                            value={newTaskTitle}
+                                            onChange={(e) => setNewTaskTitle(e.target.value)}
+                                            className="px-4 py-3 border-2 border-blue-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all text-gray-800 bg-white"
+                                        />
+                                        <input
+                                            type="date"
+                                            value={newTaskDate}
+                                            onChange={(e) => setNewTaskDate(e.target.value)}
+                                            className="px-4 py-3 border-2 border-blue-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all text-gray-800 bg-white"
+                                        />
+                                    </div>
+                                    <div className="flex gap-3 mt-4">
+                                        <button
+                                            onClick={addTask}
+                                            className="btn-primary text-white px-6 py-3 rounded-xl font-semibold hover-lift"
+                                        >
+                                            Guardar Tarea
+                                        </button>
+                                        <button
+                                            onClick={() => setShowAddTask(false)}
+                                            className="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-300 transition-all hover-lift"
+                                        >
+                                            Cancelar
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                            
+                            {/* Navegación del calendario */}
+                            <div className="flex justify-between items-center mb-6">
+                                <button 
+                                    onClick={() => navigateMonth(-1)}
+                                    className="px-4 py-2 bg-gradient-to-r from-pink-100 to-purple-100 rounded-xl font-semibold hover-lift transition-all"
+                                    aria-label="Mes anterior"
+                                >
+                                    ← Anterior
+                                </button>
+                                <h3 className="text-2xl font-bold text-gradient">
+                                    {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
+                                </h3>
+                                <button 
+                                    onClick={() => navigateMonth(1)}
+                                    className="px-4 py-2 bg-gradient-to-r from-pink-100 to-purple-100 rounded-xl font-semibold hover-lift transition-all"
+                                    aria-label="Mes siguiente"
+                                >
+                                    Siguiente →
+                                </button>
+                            </div>
+                            
+                            {/* Calendario */}
+                            <div className="grid grid-cols-7 gap-2 mb-4">
+                                {dayNames.map(day => (
+                                    <div key={day} className="text-center font-bold text-gray-600 text-sm py-2">
+                                        {day}
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="grid grid-cols-7 gap-2">
+                                {getDaysInMonth(currentMonth).map((day, index) => {
+                                    const dayTasks = getTasksForDay(day);
+                                    const isToday = day && day.toDateString() === new Date().toDateString();
+                                    
+                                    return (
+                                        <div 
+                                            key={index}
+                                            className={`min-h-24 p-2 rounded-xl border-2 transition-all cursor-pointer hover-lift ${
+                                                day 
+                                                    ? isToday 
+                                                        ? 'border-purple-500 bg-purple-50' 
+                                                        : 'border-blue-200 bg-white hover:border-purple-300'
+                                                    : 'border-transparent bg-gray-50'
+                                            }`}
+                                        >
+                                            {day && (
+                                                <>
+                                                    <div className={`text-sm font-semibold mb-1 ${isToday ? 'text-purple-600' : 'text-gray-700'}`}>
+                                                        {day.getDate()}
+                                                    </div>
+                                                    <div className="space-y-1">
+                                                        {dayTasks.map(task => (
+                                                            <div 
+                                                                key={task.id}
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    toggleTask(task.id);
+                                                                }}
+                                                                className={`text-xs p-1 rounded-lg cursor-pointer transition-all ${
+                                                                    task.completed 
+                                                                        ? 'bg-green-100 text-green-700 line-through' 
+                                                                        : 'bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700'
+                                                                }`}
+                                                                title={task.title}
+                                                            >
+                                                                {task.title.substring(0, 15)}{task.title.length > 15 ? '...' : ''}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        
+                        {/* Recent Activity mejorada */}
+                        <div className="glass-card rounded-3xl p-8 animate-slide-up shadow-medium" style={{animationDelay: '0.5s'}}>
+                            <h2 className="text-2xl font-bold text-gradient mb-6">Actividad Reciente</h2>
+                            <div className="space-y-4">
+                                {[
+                                    { action: 'Nuevo usuario registrado', time: 'Hace 5 minutos', icon: '👤', color: 'gradient-success' },
+                                    { action: 'Proyecto actualizado', time: 'Hace 15 minutos', icon: '📝', color: 'gradient-info' },
+                                    { action: 'Tarea completada', time: 'Hace 30 minutos', icon: '✅', color: 'gradient-card' },
+                                    { action: 'Mensaje recibido', time: 'Hace 1 hora', icon: '💬', color: 'gradient-warning' },
+                                ].map((item, index) => (
+                                    <div key={index} className="flex items-center gap-5 p-5 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl hover-lift hover:from-blue-100 hover:to-blue-200 transition-all cursor-pointer group">
+                                        <div className={`text-4xl p-3 rounded-2xl ${item.color} bg-opacity-10 bg-gradient-to-br ${item.color.replace('gradient-', 'from-')} to-transparent animate-float`} style={{animationDelay: `${index * 0.2}s`}}>
+                                            {item.icon}
+                                        </div>
+                                        <div className="flex-1">
+                                            <p className="font-semibold text-gray-800 text-lg group-hover:text-purple-600 transition-colors">{item.action}</p>
+                                            <p className="text-sm text-gray-500">{item.time}</p>
+                                        </div>
+                                        <div className="text-purple-400 opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-2 group-hover:translate-x-0">
+                                            →
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Pantalla de Formularios
+        const FormsScreen = ({ onNavigate, showToast, onAddTask }) => {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                phone: '',
+                message: ''
+            });
+            const [isSubmitting, setIsSubmitting] = useState(false);
+            const [showModal, setShowModal] = useState(false);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setIsSubmitting(true);
+                
+                setTimeout(() => {
+                    setIsSubmitting(false);
+                    setShowModal(true);
+                    showToast('Datos guardados correctamente', 'success');
+                    
+                    // Añadir tarea al calendario
+                    if (onAddTask) {
+                        onAddTask({
+                            title: `Mensaje de ${formData.name}`,
+                            message: formData.message
+                        });
+                    }
+                }, 1500);
+            };
+
+            const handleChange = (e) => {
+                setFormData({
+                    ...formData,
+                    [e.target.name]: e.target.value
+                });
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 relative overflow-hidden">
+                    {/* Decoraciones de fondo */}
+                    <div className="decoration-blob w-64 h-64 bg-pink-400 top-40 right-40 opacity-20 animate-float"></div>
+                    <div className="decoration-blob w-48 h-48 bg-purple-400 bottom-20 left-40 opacity-20 animate-float-delayed"></div>
+                    
+                    {/* Navbar mejorado */}
+                    <nav className="glass-card shadow-soft sticky top-0 z-40">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between h-16">
+                                <div className="flex items-center">
+                                    <button 
+                                        onClick={() => onNavigate('home')}
+                                        className="text-gradient font-bold text-xl hover:scale-105 transition-transform"
+                                        aria-label="Ir a inicio"
+                                    >
+                                        HCI Prototype
+                                    </button>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <button 
+                                        onClick={() => onNavigate('dashboard')}
+                                        className="px-5 py-2.5 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all font-medium hover-lift"
+                                        aria-label="Ir al dashboard"
+                                    >
+                                        Dashboard
+                                    </button>
+                                    <button 
+                                        onClick={() => onNavigate('messages')}
+                                        className="btn-primary text-white px-5 py-2.5 rounded-xl font-medium"
+                                        aria-label="Ir a mensajes"
+                                    >
+                                        Mensajes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+                        <div className="mb-10 animate-slide-up">
+                            <button 
+                                onClick={() => onNavigate('dashboard')}
+                                className="text-gradient font-semibold mb-4 inline-flex items-center gap-2 transition-all hover:gap-3 hover-lift"
+                                aria-label="Regresar al dashboard"
+                            >
+                                ← Regresar
+                            </button>
+                            <h1 className="text-4xl font-bold text-gradient mb-3">Formulario de Contacto</h1>
+                            <p className="text-gray-600 text-lg">Completa el formulario para enviar tu mensaje</p>
+                        </div>
+
+                        <div className="glass-card rounded-3xl p-10 animate-slide-up shadow-medium hover-glow" style={{animationDelay: '0.1s'}}>
+                            <form onSubmit={handleSubmit} className="space-y-8">
+                                <div className="animate-slide-up" style={{animationDelay: '0.2s'}}>
+                                    <label htmlFor="name" className="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">
+                                        Nombre Completo
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="text"
+                                            id="name"
+                                            name="name"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            required
+                                            className="w-full px-5 py-4 border-2 border-blue-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all text-gray-800 bg-blue-50 hover:border-blue-300"
+                                            placeholder="Juan Pérez"
+                                            aria-required="true"
+                                        />
+                                        <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-2xl animate-float">👤</div>
+                                    </div>
+                                </div>
+
+                                <div className="animate-slide-up" style={{animationDelay: '0.3s'}}>
+                                    <label htmlFor="email" className="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">
+                                        Correo Electrónico
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            required
+                                            className="w-full px-5 py-4 border-2 border-blue-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all text-gray-800 bg-blue-50 hover:border-blue-300"
+                                            placeholder="juan@ejemplo.com"
+                                            aria-required="true"
+                                        />
+                                        <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-2xl animate-float-delayed">📧</div>
+                                    </div>
+                                </div>
+
+                                <div className="animate-slide-up" style={{animationDelay: '0.4s'}}>
+                                    <label htmlFor="phone" className="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">
+                                        Teléfono
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="tel"
+                                            id="phone"
+                                            name="phone"
+                                            value={formData.phone}
+                                            onChange={handleChange}
+                                            className="w-full px-5 py-4 border-2 border-blue-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all text-gray-800 bg-blue-50 hover:border-blue-300"
+                                            placeholder="+1 234 567 8900"
+                                        />
+                                        <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-2xl animate-float">📱</div>
+                                    </div>
+                                </div>
+
+                                <div className="animate-slide-up" style={{animationDelay: '0.5s'}}>
+                                    <label htmlFor="message" className="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">
+                                        Mensaje
+                                    </label>
+                                    <div className="relative">
+                                        <textarea
+                                            id="message"
+                                            name="message"
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            required
+                                            rows="5"
+                                            className="w-full px-5 py-4 border-2 border-blue-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all text-gray-800 bg-blue-50 hover:border-blue-300 resize-none"
+                                            placeholder="Escribe tu mensaje aquí..."
+                                            aria-required="true"
+                                        />
+                                        <div className="absolute right-4 bottom-4 text-2xl animate-float-delayed">💬</div>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                    className="w-full btn-primary text-white py-5 rounded-2xl font-bold text-lg hover-lift animate-glow disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 flex items-center justify-center gap-3 shadow-strong"
+                                    aria-label="Enviar formulario"
+                                >
+                                    {isSubmitting ? (
+                                        <>
+                                            <Loader />
+                                            <span>Enviando...</span>
+                                        </>
+                                    ) : (
+                                        <span className="relative z-10 flex items-center gap-2">
+                                            Enviar Formulario
+                                            <span className="animate-bounce-soft">✨</span>
+                                        </span>
+                                    )}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <Modal 
+                        isOpen={showModal} 
+                        onClose={() => setShowModal(false)}
+                        title="¡Formulario Enviado!"
+                    >
+                        <div className="text-center">
+                            <div className="text-8xl mb-6 animate-bounce-soft animate-glow inline-block rounded-full p-4">✅</div>
+                            <p className="text-gray-600 text-lg mb-8">
+                                Tus datos han sido guardados correctamente. Te contactaremos pronto.
+                            </p>
+                            <button
+                                onClick={() => {
+                                    setShowModal(false);
+                                    setFormData({ name: '', email: '', phone: '', message: '' });
+                                }}
+                                className="btn-primary text-white px-8 py-4 rounded-2xl font-bold text-lg hover-lift shadow-strong"
+                                aria-label="Aceptar"
+                            >
+                                Aceptar
+                            </button>
+                        </div>
+                    </Modal>
+                </div>
+            );
+        };
+
+        // Pantalla de Mensajes
+        const MessagesScreen = ({ onNavigate, showToast }) => {
+            const [messages, setMessages] = useState([
+                { id: 1, title: 'Bienvenido al sistema', content: 'Gracias por unirte a nuestra plataforma.', type: 'info', read: false, icon: '🎉' },
+                { id: 2, title: 'Actualización disponible', content: 'Nueva versión del sistema disponible.', type: 'success', read: false, icon: '✨' },
+                { id: 3, title: 'Error de conexión', content: 'Hubo un problema al conectar con el servidor.', type: 'error', read: true, icon: '⚠️' },
+            ]);
+
+            const markAsRead = (id) => {
+                setMessages(messages.map(msg => 
+                    msg.id === id ? { ...msg, read: true } : msg
+                ));
+                showToast('Mensaje marcado como leído', 'info');
+            };
+
+            const deleteMessage = (id) => {
+                setMessages(messages.filter(msg => msg.id !== id));
+                showToast('Mensaje eliminado', 'info');
+            };
+
+            const getTypeGradient = (type) => {
+                switch(type) {
+                    case 'success': return 'gradient-success';
+                    case 'error': return 'gradient-warning';
+                    default: return 'gradient-info';
+                }
+            };
+
+            const getTypeIcon = (type) => {
+                switch(type) {
+                    case 'success': return '✅';
+                    case 'error': return '❌';
+                    default: return 'ℹ️';
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 relative overflow-hidden">
+                    {/* Decoraciones de fondo */}
+                    <div className="decoration-blob w-64 h-64 bg-blue-400 top-32 left-32 opacity-20 animate-float"></div>
+                    <div className="decoration-blob w-48 h-48 bg-green-400 bottom-32 right-32 opacity-20 animate-float-delayed"></div>
+                    
+                    {/* Navbar mejorado */}
+                    <nav className="glass-card shadow-soft sticky top-0 z-40">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between h-16">
+                                <div className="flex items-center">
+                                    <button 
+                                        onClick={() => onNavigate('home')}
+                                        className="text-gradient font-bold text-xl hover:scale-105 transition-transform"
+                                        aria-label="Ir a inicio"
+                                    >
+                                        HCI Prototype
+                                    </button>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <button 
+                                        onClick={() => onNavigate('dashboard')}
+                                        className="px-5 py-2.5 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all font-medium hover-lift"
+                                        aria-label="Ir al dashboard"
+                                    >
+                                        Dashboard
+                                    </button>
+                                    <button 
+                                        onClick={() => onNavigate('forms')}
+                                        className="btn-primary text-white px-5 py-2.5 rounded-xl font-medium"
+                                        aria-label="Ir a formularios"
+                                    >
+                                        Formularios
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+                        <div className="mb-10 animate-slide-up">
+                            <button 
+                                onClick={() => onNavigate('dashboard')}
+                                className="text-gradient font-semibold mb-4 inline-flex items-center gap-2 transition-all hover:gap-3 hover-lift"
+                                aria-label="Regresar al dashboard"
+                            >
+                                ← Regresar
+                            </button>
+                            <h1 className="text-4xl font-bold text-gradient mb-3">Mensajes</h1>
+                            <p className="text-gray-600 text-lg">Centro de notificaciones y mensajes</p>
+                        </div>
+
+                        <div className="space-y-6">
+                            {messages.map((message, index) => (
+                                <div 
+                                    key={message.id}
+                                    className={`glass-card rounded-3xl p-8 animate-slide-up hover-lift shadow-medium ${!message.read ? 'border-l-4 border-purple-500' : ''}`}
+                                    style={{animationDelay: `${index * 0.15}s`}}
+                                >
+                                    <div className="flex items-start justify-between mb-6">
+                                        <div className="flex-1">
+                                            <div className="flex items-center gap-4 mb-4">
+                                                <div className={`text-5xl p-3 rounded-2xl ${getTypeGradient(message.type)} bg-opacity-10 bg-gradient-to-br ${getTypeGradient(message.type).replace('gradient-', 'from-')} to-transparent animate-float`} style={{animationDelay: `${index * 0.2}s`}}>
+                                                    {message.icon}
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-xl font-bold text-gray-800">{message.title}</h3>
+                                                    <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-bold text-gray-800 ${getTypeGradient(message.type)} shadow-soft mt-2`}>
+                                                        {message.type.toUpperCase()}
+                                                    </span>
+                                                </div>
+                                                {!message.read && (
+                                                    <span className="w-3 h-3 bg-purple-600 rounded-full animate-pulse-slow shadow-glow"></span>
+                                                )}
+                                            </div>
+                                            <p className="text-gray-600 text-lg leading-relaxed">{message.content}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-4">
+                                        {!message.read && (
+                                            <button
+                                                onClick={() => markAsRead(message.id)}
+                                                className="px-6 py-3 bg-purple-100 text-purple-700 rounded-xl hover:bg-purple-200 transition-all font-semibold hover-lift flex items-center gap-2"
+                                                aria-label="Marcar como leído"
+                                            >
+                                                <span className="animate-bounce-soft">✓</span>
+                                                Marcar como leído
+                                            </button>
+                                        )}
+                                        <button
+                                            onClick={() => deleteMessage(message.id)}
+                                            className="px-6 py-3 bg-red-100 text-red-700 rounded-xl hover:bg-red-200 transition-all font-semibold hover-lift flex items-center gap-2"
+                                            aria-label="Eliminar mensaje"
+                                        >
+                                            <span>🗑️</span>
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {messages.length === 0 && (
+                            <div className="text-center py-20 animate-slide-up">
+                                <div className="text-8xl mb-6 animate-bounce-soft">📭</div>
+                                <h3 className="text-2xl font-bold text-gradient mb-3">No hay mensajes</h3>
+                                <p className="text-gray-600 text-lg">Tu bandeja de mensajes está vacía</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        // App Principal
+        const App = () => {
+            const [currentScreen, setCurrentScreen] = useState('home');
+            const [toast, setToast] = useState(null);
+            const [tasks, setTasks] = useState([
+                { id: 1, title: 'Reunión de equipo', date: new Date(), completed: false },
+                { id: 2, title: 'Entregar proyecto', date: new Date(Date.now() + 86400000), completed: false },
+                { id: 3, title: 'Revisar código', date: new Date(Date.now() + 172800000), completed: true },
+            ]);
+
+            const showToast = (message, type = 'info') => {
+                setToast({ message, type });
+            };
+            
+            const addTaskFromForm = (formData) => {
+                const newTask = {
+                    id: tasks.length + 1,
+                    title: formData.title || 'Tarea del formulario',
+                    date: new Date(),
+                    completed: false
+                };
+                setTasks([...tasks, newTask]);
+                showToast('Tarea añadida al calendario 📅', 'success');
+            };
+
+            const renderScreen = () => {
+                switch(currentScreen) {
+                    case 'home':
+                        return <HomeScreen onNavigate={setCurrentScreen} />;
+                    case 'dashboard':
+                        return <DashboardScreen onNavigate={setCurrentScreen} showToast={showToast} tasks={tasks} setTasks={setTasks} />;
+                    case 'forms':
+                        return <FormsScreen onNavigate={setCurrentScreen} showToast={showToast} onAddTask={addTaskFromForm} />;
+                    case 'messages':
+                        return <MessagesScreen onNavigate={setCurrentScreen} showToast={showToast} />;
+                    default:
+                        return <HomeScreen onNavigate={setCurrentScreen} />;
+                }
+            };
+
+            return (
+                <div className="min-h-screen">
+                    {renderScreen()}
+                    {toast && (
+                        <Toast 
+                            message={toast.message} 
+                            type={toast.type} 
+                            onClose={() => setToast(null)} 
+                        />
+                    )}
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
