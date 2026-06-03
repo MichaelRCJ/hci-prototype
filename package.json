@@ -1,0 +1,23 @@
+{
+  "name": "ocean-connect",
+  "version": "1.0.0",
+  "description": "Ocean Connect - Centro de Comunicaciones Inteligente con Metáfora Oceánica",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve",
+    "dev": "npx serve -p 8000"
+  },
+  "keywords": [
+    "hci",
+    "prototype",
+    "ocean",
+    "communications",
+    "react",
+    "tailwind"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
